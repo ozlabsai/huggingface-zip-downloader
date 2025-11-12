@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Hugging Face — Download Repo as ZIP",
+  "version": "1.0.0",
+  "description": "Adds a 'Download as ZIP' option to Hugging Face repository pages. Download entire repos as ZIP files directly from the browser.",
+  "icons": {
+    "16": "icons/logo.png",
+    "48": "icons/logo.png",
+    "128": "icons/logo.png"
+  },
+  "permissions": [],
+  "host_permissions": ["https://huggingface.co/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://huggingface.co/*/*/tree/*",
+        "https://huggingface.co/*/*"
+      ],
+      "js": ["scripts/zipper.content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "libs/jszip.min.js",
+        "scripts/runner.js"
+      ],
+      "matches": ["https://huggingface.co/*"]
+    }
+  ]
+}
